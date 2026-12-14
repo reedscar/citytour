@@ -1,44 +1,51 @@
-import { gemapi } from './tour_route'
-import { useState } from 'react'
+import { useState } from 'react';
+import Tour from './Tour';
+import Info from './Info';
 
 function App() {
-    const [text, setText] = useState({
-        "stops": [
-                { "name": "",
-                    "why_visit": "",
-                    "minutes_to_next": 0,
-                    "suggested_visit_minutes": 0 }
-                ],
-            "total_walking_minutes": 0,
-            "notes": ""
-    });
 
-    async function handleClick() {
-        try {
-            setText(await gemapi());
-        } catch (err) {
-            setText("Error: " + err.message);
-        }
-    }
+    // Keep track of the current page
+    const [page, setPage] = useState('tour')
+
+    // Keep Gemini response saved
+    const [tourData, setTourData] = useState(null)
 
     return (
         <div>
-            <button onClick={handleClick}>Ask Gemini</button>
-            <div class="sites">
-                {text.stops.map((site, index) => (
-                    <div className="site" key={index}>
-                        <h2>{site.name}</h2>
-                        <h2>{site.why_visit}</h2>
-                        <h2>{site.minutes_to_next}</h2>
-                        <h2>{site.suggested_visit_minutes}</h2>
-                    </div>
-                ))}
-            </div>
-            <p>walking minutes: {text.total_walking_minutes}</p>
-            <p>Notes: {text.notes}</p>
-            <p>hi</p>
+
+            <nav>
+                <button onClick={() => setPage('home')}>
+                    Home
+                </button>
+
+                <button onClick={() => setPage('GPS')}>
+                    GPS
+                </button>
+
+                <button onClick={() => {
+                    
+                    // this will only set the page to tour if data is empty
+                    if (tourData) {
+                        setPage('info');
+                    } else {
+                        setPage('tour');
+                    }}}>
+
+                    Tour
+                </button>
+            </nav>
+
+            {page === 'tour' && <Tour 
+                setTourData={setTourData}
+                setPage={setPage} 
+                />}
+
+            {page === 'info' && tourData && <Info 
+                tourData={tourData}
+                setPage={setPage}
+            />}
         </div>
-    );
+    )
 }
 
 export default App;
