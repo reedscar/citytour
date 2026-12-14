@@ -6,8 +6,8 @@ const ai = new GoogleGenAI({
 
 export async function gemapi() {
 
-    const start = "termini station, Rome"
-    const end = "Trevi Fountain"
+    const start = "Xenia Court House, Xenia OH"
+    const end = "Xenia DMV"
     const hours = "8"
     const n = "5"
 
@@ -40,5 +40,7 @@ export async function gemapi() {
         input: prompt,
     });
 
-    return interaction.output_text;
+    const data = JSON.parse(interaction.output_text);
+
+    return data;
 }
