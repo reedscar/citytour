@@ -5,11 +5,6 @@ const ai = new GoogleGenAI({
 });
 
 export async function gemapi() {
-<<<<<<< HEAD
-    const interaction = await ai.interactions.create({
-        model: "gemini-3.5-flash-lite",
-        input: "Shortest route from empire state building to a grocery store",
-=======
 
     const start = "termini station, Rome"
     const end = "Trevi Fountain"
@@ -43,7 +38,6 @@ export async function gemapi() {
     const interaction = await ai.interactions.create({
         model: "gemini-3.5-flash-lite",
         input: prompt,
->>>>>>> bf6a21d (Initial commit)
     });
 
     return interaction.output_text;
