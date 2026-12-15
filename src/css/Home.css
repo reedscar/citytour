@@ -1,0 +1,93 @@
+
+/* Overall home page */
+.home-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 25px;
+    color: #F1F5F4;
+}
+
+/* Main introduction */
+.main-part {
+    text-align: center;
+    padding: 90px 20px;
+}
+
+.main-part h2 {
+    font-size: 42px;
+    color: #65D6A1;
+    margin-bottom: 20px;
+}
+
+.main-part p {
+    color: #AAB5B8;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.main-part p:last-child {
+    color: #65D6A1;
+    font-size: 15px;
+    margin-top: 25px;
+}
+
+/* Cards container */
+.main-part + div {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+/* Individual step cards */
+.step-card {
+    background-color: #222B30;
+    border: 1px solid #354249;
+    border-radius: 14px;
+    padding: 30px 25px;
+    text-align: left;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.step-card:hover {
+    transform: translateY(-5px);
+    border-color: #65D6A1;
+}
+
+/* Step headings */
+.step-card h2 {
+    color: #65D6A1;
+    font-size: 22px;
+    margin: 18px 0 12px;
+}
+
+/* Step descriptions */
+.step-card p {
+    color: #AAB5B8;
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Icons */
+.step-icon,
+.sparkles-icon,
+.footprints-icon {
+    color: #65D6A1;
+}
+
+/* Mobile layout */
+@media (max-width: 750px) {
+    .main-part + div {
+        grid-template-columns: 1fr;
+    }
+
+    .main-part h2 {
+        font-size: 32px;
+    }
+
+    .main-part {
+        padding: 50px 10px;
+    }
+}

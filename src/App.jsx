@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Tour from './Tour';
 import Info from './Info';
+import Home from './Home';
 import './css/App.css';
 
 function App() {
@@ -40,6 +41,8 @@ function App() {
                     </button>
                 </div>
             </nav>
+
+            {page === 'home' && <Home/>}
 
             {page === 'tour' && <Tour 
                 setTourData={setTourData}
