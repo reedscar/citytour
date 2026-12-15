@@ -4,7 +4,7 @@ const ai = new GoogleGenAI({
     apiKey: import.meta.env.VITE_GEMINI_API_KEY
 });
 
-export async function gemapi({ start, end, hours, n, interests }) {
+export async function gemapi({ start, end, hours, n, interests}) {
 
     const prompt = `You are a city tour planner. Create a walking sightseeing route in {city}.
 
@@ -20,11 +20,21 @@ export async function gemapi({ start, end, hours, n, interests }) {
                     - Only include real places that currently exist. If you aren't sure a place exists or is open, leave it out.
                     - Give approximate walking times between stops, and say they are estimates.
                     - Use this: ${interests} to help plan the tour
+                    - For every location, provide its actual geographic latitude and longitude.
+                    - Coordinates must correspond to the exact attraction, not the general city.
+                    - Use decimal degrees.
+                    - Longitude and latitude must be separate numeric values.
+                    - Do not invent coordinates. If you cannot confidently identify the coordinates, do not include that attraction.
 
                     Respond with ONLY valid JSON in this shape, with no extra text or markdown:
                     {
                     "stops": [
-                        { "name": "", "why_visit": "", "minutes_to_next": 0, "suggested_visit_minutes": 0 }
+                        { "name": "",
+                          "why_visit": "", 
+                          "minutes_to_next": 0, 
+                          "suggested_visit_minutes": 0
+                           "latitude": 0,
+                           "longitude": 0 }
                     ],
                     "total_walking_minutes": 0,
                     "notes": ""

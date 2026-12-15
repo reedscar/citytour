@@ -2,6 +2,7 @@ import { useState } from 'react';
 import Tour from './Tour';
 import Info from './Info';
 import Home from './Home';
+import Gps from './Gps';
 import './css/App.css';
 
 function App() {
@@ -43,6 +44,8 @@ function App() {
             </nav>
 
             {page === 'home' && <Home/>}
+
+            {page === 'GPS' && <Gps tourData={tourData} />}
 
             {page === 'tour' && <Tour 
                 setTourData={setTourData}

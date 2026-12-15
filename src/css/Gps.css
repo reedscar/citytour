@@ -1,0 +1,65 @@
+
+.gps-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 25px;
+    color: #F1F5F4;
+}
+
+.gps-page h1 {
+    color: #65D6A1;
+    margin-bottom: 20px;
+}
+
+.map-container {
+    width: 100%;
+    height: 650px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid #354249;
+}
+
+@media (max-width: 700px) {
+    .gps-page {
+        padding: 15px;
+    }
+
+    .map-container {
+        height: 75vh;
+    }
+}
+
+.noinfo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    min-height: 60vh;
+    padding: 30px;
+    gap: 12px;
+}
+
+.noinfo h2 {
+    font-size: 28px;
+    font-weight: 600;
+    color: #252525;
+    margin: 0;
+}
+
+.noinfo p {
+    font-size: 16px;
+    color: #777;
+    margin: 0;
+    max-width: 400px;
+    line-height: 1.6;
+}
+
+.mapboxgl-popup-content {
+    color: #000000;
+    background-color: rgb(175, 94, 94);
+    font-size: 15px;
+    font-weight: 500;
+    padding: 12px 16px;
+}
