@@ -1,0 +1,116 @@
+
+/* Main form container */
+.tour-container {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 35px;
+    background-color: #222B30;
+    border: 1px solid #354249;
+    border-radius: 16px;
+    color: #F1F5F4;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+/* Heading */
+.tour-container h2 {
+    font-size: 28px;
+    margin-bottom: 8px;
+    color: #65D6A1;
+}
+
+.tour-container p {
+    color: #AAB5B8;
+    margin-bottom: 28px;
+}
+
+/* Form layout */
+.tour-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Labels */
+.tour-container label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #DCE5E2;
+    margin-top: 12px;
+}
+
+/* Inputs and textarea */
+.tour-container input,
+.tour-container textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 15px;
+    background-color: #151B1E;
+    border: 1px solid #3B494F;
+    border-radius: 8px;
+    color: #F1F5F4;
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Placeholder text */
+.tour-container input::placeholder,
+.tour-container textarea::placeholder {
+    color: #718087;
+}
+
+/* Focus effect */
+.tour-container input:focus,
+.tour-container textarea:focus {
+    border-color: #65D6A1;
+    box-shadow: 0 0 0 3px rgba(101, 214, 161, 0.12);
+}
+
+/* Textarea */
+.tour-container textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+/* Submit button */
+.submit-button {
+    margin-top: 20px;
+    padding: 14px;
+    background-color: #65D6A1;
+    color: #151B1E;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.submit-button:hover {
+    background-color: #4FC58E;
+    transform: translateY(-2px);
+}
+
+.submit-button:active {
+    transform: translateY(0);
+}
+
+/* Error message */
+.tour-container .error-text {
+    color: #FF7777;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+/* Mobile layout */
+@media (max-width: 650px) {
+    .tour-container {
+        margin: 20px 12px;
+        padding: 24px 18px;
+    }
+
+    .tour-container h2 {
+        font-size: 24px;
+    }
+}

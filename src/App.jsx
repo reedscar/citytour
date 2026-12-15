@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Tour from './Tour';
 import Info from './Info';
+import './css/App.css';
 
 function App() {
 
@@ -13,26 +14,31 @@ function App() {
     return (
         <div>
 
-            <nav>
-                <button onClick={() => setPage('home')}>
-                    Home
-                </button>
+            <nav className='navbar'>
 
-                <button onClick={() => setPage('GPS')}>
-                    GPS
-                </button>
+                <h2>CityTour</h2>
 
-                <button onClick={() => {
-                    
-                    // this will only set the page to tour if data is empty
-                    if (tourData) {
-                        setPage('info');
-                    } else {
-                        setPage('tour');
-                    }}}>
+                <div className='nav-links'>
+                    <button onClick={() => setPage('home')}>
+                        Home
+                    </button>
 
-                    Tour
-                </button>
+                    <button onClick={() => setPage('GPS')}>
+                        GPS
+                    </button>
+
+                    <button onClick={() => {
+                        
+                        // this will only set the page to tour if data is empty
+                        if (tourData) {
+                            setPage('info');
+                        } else {
+                            setPage('tour');
+                        }}}>
+
+                        Tour
+                    </button>
+                </div>
             </nav>
 
             {page === 'tour' && <Tour 
@@ -42,6 +48,7 @@ function App() {
 
             {page === 'info' && tourData && <Info 
                 tourData={tourData}
+                setTourData={setTourData}
                 setPage={setPage}
             />}
         </div>

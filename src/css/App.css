@@ -1,0 +1,44 @@
+/* General page styling */
+body {
+    margin: 0;
+    background-color: #F7F4ED;
+    font-family: Arial, sans-serif;
+    color: #343A36;
+}
+
+/* Navigation bar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background-color: #243D35;
+    color: white;
+}
+
+/* Logo */
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+}
+
+/* Navigation links */
+.nav-links {
+    display: flex;
+    gap: 20px;
+}
+
+/* Navigation buttons */
+.nav-links button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 10px 15px;
+    border-radius: 8px;
+}
+
+.nav-links button:hover {
+    background-color: #3C594E;
+}

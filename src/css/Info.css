@@ -1,0 +1,155 @@
+
+/* Main itinerary container */
+.info-container {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 30px;
+    color: #F1F5F4;
+}
+
+/* Header */
+.info-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.info-header h1 {
+    color: #65D6A1;
+    font-size: 30px;
+    margin: 0;
+}
+
+/* Clear itinerary button */
+.clear-button {
+    padding: 10px 16px;
+    background-color: transparent;
+    color: #AAB5B8;
+    border: 1px solid #526168;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.clear-button:hover {
+    color: #FF7777;
+    border-color: #FF7777;
+}
+
+/* Sites list */
+.sites {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 25px;
+}
+
+/* Individual site card */
+.site {
+    position: relative;
+    padding: 22px;
+    background-color: #222B30;
+    border: 1px solid #354249;
+    border-left: 4px solid #65D6A1;
+    border-radius: 12px;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.site:hover {
+    transform: translateX(4px);
+    border-color: #65D6A1;
+}
+
+.site h2 {
+    margin: 0 0 12px;
+}
+
+/* Attraction name */
+.site h2:first-child {
+    color: #65D6A1;
+    font-size: 21px;
+}
+
+/* Description */
+.site h2:nth-child(2) {
+    color: #D0D9D7;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+/* Time information */
+.site p {
+    color: #AAB5B8;
+    font-size: 14px;
+    margin: 8px 0 0;
+}
+
+/* Route summary */
+.route-summary {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.summary-card {
+    flex: 1;
+    min-width: 180px;
+    padding: 20px;
+    background-color: #222B30;
+    border: 1px solid #354249;
+    border-radius: 12px;
+}
+
+.summary-card h3 {
+    color: #AAB5B8;
+    font-size: 13px;
+    font-weight: 500;
+    margin: 0 0 10px;
+}
+
+.summary-card p {
+    color: #65D6A1;
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Notes */
+.notes-card {
+    margin-top: 20px;
+    padding: 20px;
+    background-color: #222B30;
+    border: 1px solid #354249;
+    border-radius: 12px;
+}
+
+.notes-card h3 {
+    color: #65D6A1;
+    margin-top: 0;
+}
+
+.notes-card p {
+    color: #D0D9D7;
+    line-height: 1.6;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .info-container {
+        margin: 20px 12px;
+        padding: 15px;
+    }
+
+    .info-header {
+        align-items: flex-start;
+        gap: 15px;
+        flex-direction: column;
+    }
+
+    .info-header h1 {
+        font-size: 25px;
+    }
+}

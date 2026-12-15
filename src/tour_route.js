@@ -4,12 +4,7 @@ const ai = new GoogleGenAI({
     apiKey: import.meta.env.VITE_GEMINI_API_KEY
 });
 
-export async function gemapi() {
-
-    const start = "Xenia Court House, Xenia OH"
-    const end = "Xenia DMV"
-    const hours = "8"
-    const n = "5"
+export async function gemapi({ start, end, hours, n, interests }) {
 
     const prompt = `You are a city tour planner. Create a walking sightseeing route in {city}.
 
@@ -24,6 +19,7 @@ export async function gemapi() {
                     - The route must begin at the start location and finish at the end location.
                     - Only include real places that currently exist. If you aren't sure a place exists or is open, leave it out.
                     - Give approximate walking times between stops, and say they are estimates.
+                    - Use this: ${interests} to help plan the tour
 
                     Respond with ONLY valid JSON in this shape, with no extra text or markdown:
                     {
